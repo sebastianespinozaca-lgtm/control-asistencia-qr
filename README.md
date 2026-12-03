@@ -135,6 +135,8 @@ Copy-Item captura-qr\.env.example captura-qr\.env
 
 Presiona **Q** en la ventana de la cámara para salir.
 
+Si no tienes un código QR a mano, usa los de prueba de `docs/qr-prueba/` (por ejemplo `TRB-0004.png`). Puedes abrirlos en el celular y mostrarlos a la cámara.
+
 ---
 
 ## Lógica de la tardanza
