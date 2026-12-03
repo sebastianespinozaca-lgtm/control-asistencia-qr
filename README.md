@@ -97,6 +97,7 @@ Contenido de `web\.env`:
 
 ```env
 APP_NAME="Control de Asistencia QR"
+APP_TIMEZONE=America/Lima
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_NAME=control_asistencia

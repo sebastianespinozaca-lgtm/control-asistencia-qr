@@ -43,3 +43,6 @@ function env(string $clave, string $porDefecto = ''): string
 }
 
 cargar_env(dirname(__DIR__) . '/.env');
+
+// XAMPP trae por defecto la zona Europe/Berlin; la alineamos con la hora local.
+date_default_timezone_set(env('APP_TIMEZONE', 'America/Lima'));
