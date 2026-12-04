@@ -5,7 +5,7 @@ Sistema de control de ingreso de personal mediante códigos QR. El proyecto comb
 > **Caso Propuesto 03** — SENATI
 > Programa de Formación Profesional: Ingeniería de Software con Inteligencia Artificial
 > Instructor: Killer Pilco Sotomayor
-> Líder de equipo: Sebastián Espinoza
+> Equipo: Sebastián Espinoza (líder), Eduardo Gabriel Gamboa, Jeremy Ramírez Ugarte, Charles Huaringa Valverde y Flor Carolina Trujillo
 
 ---
 
