@@ -44,7 +44,10 @@ control-asistencia-qr/
 │   ├── public/              # Carpeta pública (document root)
 │   │   ├── index.php        # Panel de asistencia
 │   │   ├── api/registros.php
-│   │   └── assets/css/styles.css
+│   │   ├── api/exportar.php
+│   │   └── assets/
+│   │       ├── css/styles.css
+│   │       └── js/app.js
 │   ├── src/
 │   │   ├── config.php       # Carga de variables de entorno
 │   │   └── Database.php     # Conexión PDO a MySQL
@@ -174,6 +177,7 @@ Ejemplo: horario de entrada **08:00**, tolerancia **10 minutos** → límite **0
 | --- | --- | --- |
 | GET | `/` | Panel de asistencia del día (o de la fecha indicada). |
 | GET | `/api/registros.php?fecha=YYYY-MM-DD` | Registros de asistencia en formato JSON. |
+| GET | `/api/exportar.php?fecha=YYYY-MM-DD` | Descarga el reporte del día en CSV (compatible con Excel). |
 
 Ejemplo:
 
@@ -207,8 +211,9 @@ Y subir los cambios con **Pull Request** hacia `main`.
 - [x] Base de datos y datos de ejemplo
 - [x] Panel web de asistencia (consulta)
 - [x] Lector de QR en Python
+- [x] Actualización automática del panel y exportación a CSV/PDF
 - [ ] Login de usuarios
-- [ ] Exportar reportes a PDF / Excel
+- [ ] Gestión de trabajadores desde la web
 - [ ] Segundo punto de captura (segunda puerta)
 - [ ] Pruebas con personal real
 

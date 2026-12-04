@@ -53,18 +53,24 @@ $titulo = env('APP_NAME', 'Control de Asistencia QR');
     <title><?= h($titulo) ?></title>
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
+<body data-fecha="<?= h($fecha) ?>">
     <header class="cabecera">
         <div>
             <p class="etiqueta">Sistema de reportes</p>
             <h1><?= h($titulo) ?></h1>
             <p class="subtitulo">Registro de ingreso de personal mediante código QR</p>
         </div>
-        <form class="filtro" method="get" action="index.php">
-            <label for="fecha">Fecha</label>
-            <input type="date" id="fecha" name="fecha" value="<?= h($fecha) ?>">
-            <button type="submit">Consultar</button>
-        </form>
+        <div class="herramientas">
+            <form class="filtro" method="get" action="index.php">
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" name="fecha" value="<?= h($fecha) ?>">
+                <button type="submit">Consultar</button>
+            </form>
+            <div class="acciones">
+                <a class="boton boton--secundario" href="api/exportar.php?fecha=<?= h($fecha) ?>">Exportar CSV</a>
+                <button type="button" class="boton boton--secundario" id="btn-imprimir">Imprimir / PDF</button>
+            </div>
+        </div>
     </header>
 
     <main>
@@ -77,19 +83,19 @@ $titulo = env('APP_NAME', 'Control de Asistencia QR');
         <?php else: ?>
             <section class="resumen" aria-label="Resumen del día">
                 <article class="tarjeta">
-                    <span class="tarjeta__valor"><?= count($registros) ?></span>
+                    <span class="tarjeta__valor" id="total-ingresos"><?= count($registros) ?></span>
                     <span class="tarjeta__texto">Ingresos registrados</span>
                 </article>
                 <article class="tarjeta tarjeta--ok">
-                    <span class="tarjeta__valor"><?= $puntuales ?></span>
+                    <span class="tarjeta__valor" id="total-puntuales"><?= $puntuales ?></span>
                     <span class="tarjeta__texto">Puntuales</span>
                 </article>
                 <article class="tarjeta tarjeta--alerta">
-                    <span class="tarjeta__valor"><?= $tardanzas ?></span>
+                    <span class="tarjeta__valor" id="total-tardanzas"><?= $tardanzas ?></span>
                     <span class="tarjeta__texto">Con tardanza</span>
                 </article>
                 <article class="tarjeta tarjeta--alerta">
-                    <span class="tarjeta__valor"><?= $minutosTardanza ?></span>
+                    <span class="tarjeta__valor" id="total-minutos"><?= $minutosTardanza ?></span>
                     <span class="tarjeta__texto">Minutos acumulados</span>
                 </article>
             </section>
@@ -97,7 +103,10 @@ $titulo = env('APP_NAME', 'Control de Asistencia QR');
             <section class="panel">
                 <div class="panel__cabecera">
                     <h2>Asistencia del <?= h(date('d/m/Y', strtotime($fecha))) ?></h2>
-                    <a class="enlace" href="api/registros.php?fecha=<?= h($fecha) ?>" target="_blank" rel="noopener">Ver JSON</a>
+                    <div class="panel__estado">
+                        <span class="estado" id="estado-actualizacion">Actualizado ahora</span>
+                        <a class="enlace" href="api/registros.php?fecha=<?= h($fecha) ?>" target="_blank" rel="noopener">Ver JSON</a>
+                    </div>
                 </div>
 
                 <div class="tabla-contenedor">
@@ -113,7 +122,7 @@ $titulo = env('APP_NAME', 'Control de Asistencia QR');
                                 <th>Puerta</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="tabla-asistencia">
                             <?php if ($registros === []): ?>
                                 <tr>
                                     <td colspan="7" class="vacio">No hay ingresos registrados para esta fecha.</td>
@@ -146,5 +155,7 @@ $titulo = env('APP_NAME', 'Control de Asistencia QR');
     <footer class="pie">
         <p>Proyecto académico SENATI — Caso Propuesto 03</p>
     </footer>
+
+    <script src="assets/js/app.js"></script>
 </body>
 </html>

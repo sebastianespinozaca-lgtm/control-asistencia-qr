@@ -97,6 +97,41 @@ body {
     background: var(--primario-oscuro);
 }
 
+.herramientas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.boton:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
 main {
     width: min(1180px, calc(100% - 48px));
     margin: 32px auto;
@@ -163,6 +198,23 @@ main {
 .panel__cabecera h2 {
     margin: 0;
     font-size: 18px;
+}
+
+.panel__estado {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.estado {
+    font-size: 13px;
+    color: var(--texto-suave);
+    font-variant-numeric: tabular-nums;
+}
+
+.estado--error {
+    color: #b91c1c;
+    font-weight: 600;
 }
 
 .enlace {
@@ -282,6 +334,11 @@ tbody tr:hover {
         padding: 20px;
     }
 
+    .herramientas {
+        align-items: flex-start;
+        width: 100%;
+    }
+
     main {
         width: calc(100% - 32px);
         margin: 20px auto;
@@ -290,5 +347,58 @@ tbody tr:hover {
     .panel__cabecera {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .panel__estado {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .cabecera {
+        padding: 0 0 16px;
+        border-bottom: 2px solid #000;
+    }
+
+    .herramientas,
+    .panel__estado .enlace,
+    .pie {
+        display: none !important;
+    }
+
+    main {
+        width: 100%;
+        margin: 16px 0 0;
+    }
+
+    .tarjeta,
+    .panel {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .panel__cabecera {
+        padding: 12px 0;
+    }
+
+    th {
+        background: #eeeeee !important;
+        color: #000000 !important;
+    }
+
+    td,
+    th {
+        padding: 8px 10px;
+        border-color: #999999;
+    }
+
+    .estado {
+        color: #000000;
     }
 }
