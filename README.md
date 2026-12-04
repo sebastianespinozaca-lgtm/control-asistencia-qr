@@ -39,7 +39,9 @@ control-asistencia-qr/
 │   └── seed.sql             # Datos de ejemplo
 ├── docs/                    # Documentación del caso
 │   ├── Caso_Propuesto_03_Control_Asistencia_QR.pdf
-│   └── arquitectura.md
+│   ├── arquitectura.md
+│   ├── qr-prueba/           # Códigos QR de prueba para la demo
+│   └── informe/             # Informe y presentación (PDF, DOCX, PPTX)
 ├── web/                     # Sistema web de asistencia (PHP)
 │   ├── public/              # Carpeta pública (document root)
 │   │   ├── index.php        # Panel de asistencia
@@ -221,3 +223,7 @@ Y subir los cambios con **Pull Request** hacia `main`.
 
 - [Caso propuesto (PDF)](docs/Caso_Propuesto_03_Control_Asistencia_QR.pdf)
 - [Arquitectura del sistema](docs/arquitectura.md)
+- [Informe del proyecto (PDF)](docs/informe/Informe_Control_Asistencia_QR.pdf) · [versión editable (DOCX)](docs/informe/Informe_Control_Asistencia_QR.docx)
+- [Presentación (PDF)](docs/informe/Presentacion_Control_Asistencia_QR.pdf) · [versión editable (PPTX)](docs/informe/Presentacion_Control_Asistencia_QR.pptx)
+
+> La presentación incluye el guion de exposición en las notas del orador de cada diapositiva.
